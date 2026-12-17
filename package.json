@@ -1,0 +1,15 @@
+{
+  "name": "winwin-agency-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "puppeteer-core": "^23.11.1",
+    "three": "^0.171.0"
+  }
+}
