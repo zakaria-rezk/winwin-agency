@@ -18,10 +18,11 @@ export const site = {
   baseUrl: '',
 
   contact: {
-    email: '',
-    phone: '',
+    email: 'abanoubrezk@gmail.com',
+    phone: '01016028786',
     // International format, digits only, e.g. '201234567890'.
-    whatsapp: '',
+    whatsapp: '201016028786',
+    whatsappDisplay: '01016028786',
     // Leave empty until the form has a real destination (Formspree, Basin, an API route...).
     formEndpoint: '',
     social: {
@@ -29,7 +30,7 @@ export const site = {
       instagram: '',
       linkedin: '',
       tiktok: '',
-      behance: '',
+      behance: 'https://www.behance.net/abanoubrezk',
     },
   },
 
@@ -174,26 +175,36 @@ export const site = {
     label: '03 - Selected work',
     title: ['Work that earns', 'the second look.'],
     intro:
-      'This section is reserved for the agency’s real work. Each tile below is a marked placeholder: no project, client or campaign is claimed here until the actual files arrive.',
+      'A selection from the studio\u2019s published portfolio: social media sets for clinics and real estate, logo work, and a photo manipulation piece. Each tile is a real project from the studio\u2019s Behance profile.',
     filters: [
       { label: 'All', value: 'all' },
       { label: 'Social media', value: 'social' },
-      { label: 'Branding', value: 'branding' },
-      { label: 'Advertising', value: 'ads' },
-      { label: 'Campaigns', value: 'campaigns' },
+      { label: 'Logos & identity', value: 'branding' },
+      { label: 'Photo manipulation', value: 'retouch' },
     ],
-    // Replace with real work: { src, alt, category, kind, client }.
-    // `kind` is a format description, not a project claim.
+    projects: {
+      'beauty-clinic': { title: 'Beauty Clinic Social Media Ads', kind: 'Graphic Design - Advertising' },
+      'dental-zone-logo': { title: 'Dental Zone Logo', kind: 'Illustration' },
+      'gynecology': { title: 'Gynecology Social Media Ads', kind: 'Graphic Design - Advertising' },
+      'saint-mary-logo': { title: 'Saint Mary Dental Logo', kind: 'Illustration' },
+      'real-estate': { title: 'Real Estate Social Media Ads', kind: 'Graphic Design' },
+      'ophthalmology': { title: 'Ophthalmology Social Media Ads', kind: '' },
+      'medical-designs': { title: 'Medical Social Media Designs', kind: 'Graphic Design - Advertising' },
+      'sports-manipulation': { title: 'Sports Photo Manipulation', kind: '' },
+    },
     items: [
-      { image: 'work-01', category: 'social', categoryLabel: 'Social media', kind: 'Campaign design', span: 'tall' },
-      { image: 'work-02', category: 'branding', categoryLabel: 'Branding', kind: 'Identity system', span: 'short' },
-      { image: 'work-03', category: 'ads', categoryLabel: 'Advertising', kind: 'Ad creative', span: 'short' },
-      { image: 'work-04', category: 'campaigns', categoryLabel: 'Campaigns', kind: 'Key visual', span: 'short' },
-      { image: 'work-05', category: 'social', categoryLabel: 'Social media', kind: 'Post series', span: 'short' },
-      { image: 'work-06', category: 'branding', categoryLabel: 'Branding', kind: 'Mark exploration', span: 'short' },
-      { image: 'work-07', category: 'campaigns', categoryLabel: 'Campaigns', kind: 'Launch campaign', span: 'wide' },
-      { image: 'work-08', category: 'ads', categoryLabel: 'Advertising', kind: 'Paid social set', span: 'wide' },
+      { image: 'beauty-clinic', category: 'social', span: 'tall', gallery: ['beauty-clinic-d1', 'beauty-clinic-d2', 'beauty-clinic-d3'] },
+      { image: 'dental-zone-logo', category: 'branding', span: 'short', gallery: ['dental-zone-logo-d1', 'dental-zone-logo-d2'] },
+      { image: 'gynecology', category: 'social', span: 'short', gallery: ['gynecology-d1', 'gynecology-d2', 'gynecology-d3'] },
+      { image: 'saint-mary-logo', category: 'branding', span: 'short', gallery: ['saint-mary-logo-d1', 'saint-mary-logo-d2'] },
+      { image: 'real-estate', category: 'social', span: 'short', gallery: ['real-estate-d1', 'real-estate-d2', 'real-estate-d3'] },
+      { image: 'ophthalmology', category: 'social', span: 'short', gallery: ['ophthalmology-d1', 'ophthalmology-d2', 'ophthalmology-d3'] },
+      { image: 'medical-designs', category: 'social', span: 'short', gallery: ['medical-designs-d1', 'medical-designs-d2', 'medical-designs-d3'] },
+      { image: 'sports-manipulation', category: 'retouch', span: 'wide', gallery: ['sports-manipulation-d1', 'sports-manipulation-d2'] },
     ],
+    flag: 'Placeholder',
+    credit: 'Work from the studio\u2019s Behance portfolio',
+    note: 'Titles and images come from the studio\u2019s Behance profile. No client names, results or campaign figures are claimed here.',
   },
 
   why: {

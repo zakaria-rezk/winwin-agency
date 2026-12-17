@@ -12,7 +12,7 @@ export function contact(t, L) {
   const whatsapp = site.contact.whatsapp
     ? `<a class="contact__action" href="https://wa.me/${site.contact.whatsapp}" target="_blank" rel="noopener">
         <span class="contact__actionIcon">${icon('whatsapp')}</span>
-        <span><span class="contact__actionLabel">${t.contactSection.aside.whatsapp}</span><span class="contact__actionValue">${t.contactSection.aside.whatsappOpen}</span></span>
+        <span><span class="contact__actionLabel">${t.contactSection.aside.whatsapp}</span><span class="contact__actionValue">${site.contact.whatsappDisplay || t.contactSection.aside.whatsappOpen}</span></span>
         ${icon('arrowUpRight', 'contact__actionArrow')}
       </a>`
     : `<button class="contact__action" type="button" data-pending="whatsapp">
