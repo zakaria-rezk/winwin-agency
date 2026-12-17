@@ -228,6 +228,10 @@ input, select, textarea { font: inherit; color: inherit; }
 .visual__chip--3 { bottom: 2%; left: -2%; }
 .visual__chip--4 { bottom: 2%; right: 2%; }
 @media (max-width: 640px) {
+  .tile__meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .tile__kind { max-width: 100%; text-align: left; font-size: 0.8rem; }
+  [dir='rtl'] .tile__meta { align-items: flex-end; }
+  [dir='rtl'] .tile__kind { text-align: right; }
   .visual__chip--1 { top: 0; right: 0; left: auto; }
   .visual__chip--2 { top: 37%; right: 0; }
   .visual__chip--3 { bottom: 0; left: 0; }
@@ -333,11 +337,11 @@ input, select, textarea { font: inherit; color: inherit; }
 .tile__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43, 14, 62, 0) 40%, rgba(43, 14, 62, 0.55)); opacity: 0; transition: opacity 0.5s var(--ease); }
 .tile__button:hover .tile__overlay, .tile__button:focus-visible .tile__overlay { opacity: 1; }
 .tile__open {
-  position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center;
-  width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--purple);
-  transform: translateY(14px); transition: transform 0.5s var(--ease);
+  position: absolute; right: 16px; top: 16px; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--purple);
+  transition: transform 0.4s var(--ease), background 0.3s var(--ease);
 }
-.tile__button:hover .tile__open { transform: translateY(0); }
+.tile__button:hover .tile__open { transform: scale(1.06); }
 .tile__flag {
   position: absolute; top: 14px; left: 14px; padding: 6px 11px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.92); color: var(--purple);
@@ -643,7 +647,7 @@ html[data-lang='ar'] .mmenu__index { letter-spacing: 0; }
 [dir='rtl'] .service__moreIcon { transform: scaleX(-1); }
 [dir='rtl'] .service__more[aria-expanded='true'] .service__moreIcon { transform: scaleX(-1) rotate(-90deg); }
 [dir='rtl'] .tile__flag { left: auto; right: 14px; }
-[dir='rtl'] .tile__open { right: auto; left: 18px; }
+[dir='rtl'] .tile__open { right: auto; left: 16px; }
 [dir='rtl'] .contact__actionArrow { margin-left: 0; margin-right: auto; }
 [dir='rtl'] .contact__action:hover { padding-left: 4px; padding-right: 10px; }
 [dir='rtl'] .field select { background-position: 20px 21px, 26px 21px; padding-left: 42px; }

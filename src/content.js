@@ -310,7 +310,7 @@ Object.assign(site, {
     whatsappPending: 'The WhatsApp number is not connected yet. Once the agency adds it, this button opens a direct chat.',
   },
 });
-Object.assign(site.work, { flag: 'Placeholder', note: 'Every tile is a sample visual, clearly marked as a placeholder. Real campaign work replaces them as soon as the agency supplies the files.' });
+Object.assign(site.work, { flag: 'Placeholder', note: 'Titles and images come from the studio\u2019s Behance profile. No client names, results or campaign figures are claimed here.' });
 Object.assign(site.about, { link: 'What we do', imageAlt: 'A designer working at a desk in a creative studio', imageCaption: 'Studio work, in progress.' });
 Object.assign(site.process, { hint: 'Scroll to follow the four steps' });
 Object.assign(site.contactSection, {
