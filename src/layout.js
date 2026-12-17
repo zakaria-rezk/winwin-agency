@@ -5,9 +5,21 @@ export function renderPage({ site, body, jsonLd }) {
   const ogImage = `${url || '.'}/assets/img/og-cover.png`;
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* set the language before paint so there is no flash of the wrong one */
+(function () {
+  try {
+    var saved = localStorage.getItem('ww-lang');
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    var lang = saved || (String(nav).toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+    var h = document.documentElement;
+    h.setAttribute('data-lang', lang);
+    h.lang = lang;
+    h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  } catch (e) {}
+})();</script>
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>

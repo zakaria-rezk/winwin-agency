@@ -13,6 +13,7 @@
   var ScrollTrigger = window.ScrollTrigger;
   var animate = Boolean(gsap && ScrollTrigger) && !reduce && !screenshot;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var mmRef = null;
 
   if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   if (screenshot) document.body.classList.add('screenshot');
@@ -28,12 +29,45 @@
   };
 
   /* ---------- static helpers ---------------------------------------------- */
-  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
-  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var scope = document;
+  var $ = function (sel, ctx) { return (ctx || scope).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || scope).querySelectorAll(sel)); };
+
+  /* ---------- locale switching ------------------------------------------- */
+  function currentLang() {
+    return document.documentElement.getAttribute('data-lang') || 'en';
+  }
+
+  function teardown() {
+    if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
+    if (gsap) gsap.globalTimeline.getChildren(true, true, true).forEach(function (c) { c.kill(); });
+    var cursor = document.querySelector('.cursor');
+    if (cursor) cursor.remove();
+    document.body.classList.remove('is-locked', 'menu-open');
+    var menu = document.querySelector('.mmenu');
+    if (menu) { menu.hidden = true; menu.classList.remove('is-open'); menu.style.visibility = ''; }
+    var burgerBtn = document.querySelector('[data-burger]');
+    if (burgerBtn) burgerBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function switchLocale(lang) {
+    var h = document.documentElement;
+    if (h.getAttribute('data-lang') === lang) return;
+    try { localStorage.setItem('ww-lang', lang); } catch (e) {}
+    h.setAttribute('data-lang', lang);
+    h.lang = lang;
+    h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    teardown();
+    boot();
+    window.scrollTo(0, window.scrollY);
+  }
 
   /* ---------- header: condense, hide on scroll down, progress ------------- */
+  function boot() {
+    scope = Array.prototype.filter.call(document.querySelectorAll('.locale'), function (el) { return getComputedStyle(el).display !== 'none'; })[0] || document;
+    var dirSign = document.documentElement.dir === 'rtl' ? -1 : 1;
   var header = $('[data-header]');
-  var progressBar = $('[data-progress]');
+  var progressBar = document.querySelector('[data-progress]');
   var lastY = window.scrollY;
   var ticking = false;
 
@@ -202,27 +236,27 @@
       fieldError('email', '');
       if (name.length < 2) { fieldError('name', 'Please tell us your name.'); valid = false; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fieldError('email', 'Please use a valid email address.'); valid = false; }
-      if (!valid) { setStatus('Please check the highlighted fields.'); return; }
+      if (!valid) { setStatus(form.dataset.msgCheck); return; }
 
       var endpoint = form.dataset.endpoint || '';
       if (!endpoint) {
-        setStatus('This form is not connected to an inbox yet, so nothing was sent. The agency’s email and WhatsApp go live as soon as they are added.');
+        setStatus(form.dataset.msgNotconnected);
         return;
       }
-      setStatus('Sending...');
+      setStatus(form.dataset.msgSending);
       fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed');
           form.reset();
-          setStatus('Thank you, ' + name.split(' ')[0] + '. Your message is with the agency.');
+          setStatus(form.dataset.msgSent.replace('{name}', name.split(' ')[0]));
         })
-        .catch(function () { setStatus('That did not go through. Please try again, or reach the agency on Facebook.'); });
+        .catch(function () { setStatus(form.dataset.msgFailed); });
     });
   }
 
   $$('[data-pending]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      setStatus('The WhatsApp number is not connected yet. Once the agency adds it, this button opens a direct chat.');
+      setStatus((form && form.dataset.msgWhatsapp) || '');
       var target = $('[data-form]');
       if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     });
@@ -251,7 +285,7 @@
   /* ---------- motion ------------------------------------------------------ */
   if (!animate) return;
 
-  var intro = $('[data-intro]');
+  var intro = document.querySelector('[data-intro]');
   var introDelay = 0;
 
   if (intro) {
@@ -327,7 +361,7 @@
   /* marquee reacts to scroll direction + velocity */
   var track = $('.marquee__track');
   if (track) {
-    var loop = gsap.to(track, { xPercent: -50, duration: 34, ease: 'none', repeat: -1 });
+    var loop = gsap.to(track, { xPercent: -50 * dirSign, duration: 34, ease: 'none', repeat: -1 });
     ScrollTrigger.create({
       trigger: '.marquee',
       start: 'top bottom',
@@ -358,14 +392,24 @@
 
   /* process: pin + horizontal travel on desktop only */
   var mm = gsap.matchMedia();
+  mmRef = mm;
   mm.add('(min-width: 861px)', function () {
     var pin = $('[data-process-pin]');
     var pTrack = $('[data-process-track]');
     if (!pin || !pTrack) return;
-    var distance = function () { return Math.max(0, pTrack.scrollWidth - pTrack.clientWidth + 8); };
+    /* scrollWidth is unreliable when content overflows to the left (RTL), so
+       measure the children instead - this keeps the pin working in both directions. */
+    var distance = function () {
+      var kids = pTrack.children;
+      var total = 0;
+      for (var i = 0; i < kids.length; i++) total += kids[i].getBoundingClientRect().width;
+      var gap = parseFloat(getComputedStyle(pTrack).columnGap || getComputedStyle(pTrack).gap) || 18;
+      total += Math.max(0, kids.length - 1) * gap;
+      return Math.max(0, Math.round(total - pTrack.clientWidth));
+    };
     if (!distance()) return;
     var tween = gsap.to(pTrack, {
-      x: function () { return -distance(); },
+      x: function () { return -distance() * dirSign; },
       ease: 'none',
       scrollTrigger: {
         trigger: pin,
@@ -459,4 +503,14 @@
   }
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  }
+
+  boot();
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-lang-switch]');
+    if (!btn) return;
+    e.preventDefault();
+    switchLocale(currentLang() === 'ar' ? 'en' : 'ar');
+  });
 })();

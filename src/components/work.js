@@ -1,8 +1,8 @@
 import { site } from '../content.js';
 import { icon } from './icons.js';
 
-export function work() {
-  const filters = site.work.filters
+export function work(t, L) {
+  const filters = t.work.filters
     .map(
       (f, i) =>
         `<button class="filter${i === 0 ? ' is-active' : ''}" type="button" data-filter="${f.value}" aria-pressed="${i === 0}">${f.label}</button>`
@@ -12,51 +12,53 @@ export function work() {
   const tiles = site.work.items
     .map((w) => {
       const base = `./assets/img/work/${w.image}`;
+      const kindLabel = (t.work.kinds && t.work.kinds[w.image]) || w.kind;
+      const catLabel = ((t.work.filters.find((f) => f.value === w.category)) || {}).label || w.categoryLabel;
       return `<figure class="tile tile--${w.span}" data-category="${w.category}" data-reveal>
-        <button class="tile__button" type="button" data-lightbox data-img="${base}.jpg" data-category-label="${w.categoryLabel}" data-kind="${w.kind}">
+        <button class="tile__button" type="button" data-lightbox data-img="${base}.jpg" data-category-label="${catLabel}" data-kind="${kindLabel}">
           <span class="tile__media">
             <picture>
               <source srcset="${base}.webp" type="image/webp">
-              <img src="${base}.jpg" alt="Sample placeholder visual: ${w.kind.toLowerCase()}" loading="lazy" decoding="async">
+              <img src="${base}.jpg" alt="${t.ui.sampleAlt}${kindLabel}" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open">${icon('arrowUpRight')}</span></span>
-          <span class="tile__flag">Placeholder</span>
+          <span class="tile__flag">${t.work.flag}</span>
           <span class="tile__meta">
-            <span class="tile__cat">${w.categoryLabel}</span>
-            <span class="tile__kind">${w.kind}</span>
+            <span class="tile__cat">${catLabel}</span>
+            <span class="tile__kind">${kindLabel}</span>
           </span>
         </button>
       </figure>`;
     })
     .join('\n      ');
 
-  return `<section class="section work" id="work">
+  return `<section class="section work" id="work-${L.lang}">
   <div class="container">
     <header class="section-head">
-      <p class="section-label" data-reveal>${site.work.label}</p>
+      <p class="section-label" data-reveal>${t.work.label}</p>
       <div class="section-head__row">
-        <h2 class="section-title" data-reveal>${site.work.title[0]}<br>${site.work.title[1]}</h2>
-        <p class="section-intro" data-reveal>${site.work.intro}</p>
+        <h2 class="section-title" data-reveal>${t.work.title[0]}<br>${t.work.title[1]}</h2>
+        <p class="section-intro" data-reveal>${t.work.intro}</p>
       </div>
     </header>
-    <div class="filters" role="group" aria-label="Filter work by category" data-reveal>
+    <div class="filters" role="group" aria-label="${t.ui.filterAria}" data-reveal>
         ${filters}
     </div>
     <div class="work__grid" data-work-grid>
       ${tiles}
     </div>
-    <p class="work__note" data-reveal>${icon('spark', 'work__noteIcon')} Every tile is a sample visual, clearly marked as a placeholder. Real campaign work replaces them as soon as the agency supplies the files.</p>
+    <p class="work__note" data-reveal>${icon('spark', 'work__noteIcon')} ${t.work.note}</p>
   </div>
 
-  <dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightbox-title">
+  <dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightbox-title-${L.lang}">
     <div class="lightbox__inner">
-      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close preview">${icon('close')}</button>
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="${t.ui.closePreview}">${icon('close')}</button>
       <img class="lightbox__img" src="" alt="" data-lightbox-img>
       <div class="lightbox__meta">
-        <p class="lightbox__flag">Placeholder</p>
-        <h3 class="lightbox__title" id="lightbox-title" data-lightbox-title>Sample visual</h3>
-        <p class="lightbox__text">This is a licensed stock visual standing in for the agency's real work. Nothing here is presented as a client project.</p>
+        <p class="lightbox__flag">${t.work.flag}</p>
+        <h3 class="lightbox__title" id="lightbox-title-${L.lang}" data-lightbox-title>${t.ui.lightboxTitle}</h3>
+        <p class="lightbox__text">${t.ui.lightboxText}</p>
       </div>
     </div>
   </dialog>

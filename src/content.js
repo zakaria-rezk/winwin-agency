@@ -51,6 +51,8 @@ export const site = {
     primaryCta: { label: "Let's Work Together", href: '#contact' },
     secondaryCta: { label: 'Explore Our Work', href: '#work' },
     chips: ['Strategy', 'Identity', 'Content', 'Growth'],
+    taglineTop: 'Together',
+    taglineBottom: 'We Make It',
   },
 
   marquee: [
@@ -272,3 +274,36 @@ export const site = {
 };
 
 export default site;
+
+/* English UI strings: every label a component prints lives on the locale object
+   it renders with, so src/content.ar.js supplies its own set. */
+Object.assign(site, {
+  ui: {
+    skip: 'Skip to content', menu: 'Menu', menuClose: 'Close menu',
+    startProject: 'Start a project', workTogether: "Let's Work Together",
+    learnMore: 'Learn more', showLess: 'Show less', closePreview: 'Close preview',
+    lightboxTitle: 'Sample visual',
+    lightboxText: 'This is a licensed stock visual standing in for the agency\u2019s real work. Nothing here is presented as a client project.',
+    filterAria: 'Filter work by category',
+    langSwitch: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629',
+    langSwitchAria: 'View the site in Arabic',
+    sampleAlt: 'Sample placeholder visual: ',
+  },
+  form: {
+    nameRequired: 'Please tell us your name.',
+    emailInvalid: 'Please use a valid email address.',
+    checkFields: 'Please check the highlighted fields.',
+    notConnected: 'This form is not connected to an inbox yet, so nothing was sent. The agency\u2019s email and WhatsApp go live as soon as they are added.',
+    sending: 'Sending...', sent: 'Thank you, {name}. Your message is with the agency.',
+    failed: 'That did not go through. Please try again, or reach the agency on Facebook.',
+    whatsappPending: 'The WhatsApp number is not connected yet. Once the agency adds it, this button opens a direct chat.',
+  },
+});
+Object.assign(site.work, { flag: 'Placeholder', note: 'Every tile is a sample visual, clearly marked as a placeholder. Real campaign work replaces them as soon as the agency supplies the files.' });
+Object.assign(site.about, { link: 'What we do', imageAlt: 'A designer working at a desk in a creative studio', imageCaption: 'Studio work, in progress.' });
+Object.assign(site.process, { hint: 'Scroll to follow the four steps' });
+Object.assign(site.contactSection, {
+  fields: { name: 'Name', email: 'Email', phone: 'Phone number', company: 'Company name', service: 'Required service', brief: 'Project description', notSure: 'Not sure yet' },
+  aside: { direct: 'Direct', whatsapp: 'WhatsApp', whatsappMissing: 'Number not connected yet', whatsappOpen: 'Message the agency', email: 'Email', studio: 'Studio', country: 'Egypt', hours: 'Working hours', hoursValue: 'Sunday - Thursday', messageAria: 'Message the agency on WhatsApp' },
+});
+Object.assign(site.footer, { explore: 'Explore', services: 'Services', contact: 'Contact', backToTop: 'Back to top' });

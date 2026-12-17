@@ -1,8 +1,8 @@
 import { site } from '../content.js';
 import { icon } from './icons.js';
 
-export function about() {
-  const approach = site.about.approach
+export function about(t, L) {
+  const approach = t.about.approach
     .map(
       (a, i) => `<li class="approach__item" data-reveal>
         <span class="approach__index">0${i + 1}</span>
@@ -14,28 +14,28 @@ export function about() {
     )
     .join('\n      ');
 
-  return `<section class="section about" id="about">
+  return `<section class="section about" id="about-${L.lang}">
   <div class="container about__grid">
     <div class="about__aside">
-      <p class="section-label" data-reveal>${site.about.label}</p>
-      <h2 class="section-title" data-reveal>${site.about.title[0]}<br>${site.about.title[1]}</h2>
+      <p class="section-label" data-reveal>${t.about.label}</p>
+      <h2 class="section-title" data-reveal>${t.about.title[0]}<br>${t.about.title[1]}</h2>
       <figure class="about__figure" data-reveal>
         <picture>
           <source srcset="./assets/img/work/studio.webp" type="image/webp">
-          <img src="./assets/img/work/studio.jpg" alt="A designer working at a desk in a creative studio" width="1200" height="900" loading="lazy" decoding="async">
+          <img src="./assets/img/work/studio.jpg" alt="${t.about.imageAlt}" width="1200" height="900" loading="lazy" decoding="async">
         </picture>
-        <figcaption>Studio work, in progress.</figcaption>
+        <figcaption>${t.about.imageCaption}</figcaption>
       </figure>
     </div>
     <div class="about__main">
-      <p class="about__lead" data-reveal>${site.about.lead}</p>
+      <p class="about__lead" data-reveal>${t.about.lead}</p>
       <div class="about__body">
-        ${site.about.body.map((p) => `<p data-reveal>${p}</p>`).join('\n        ')}
+        ${t.about.body.map((p) => `<p data-reveal>${p}</p>`).join('\n        ')}
       </div>
       <ul class="approach">
       ${approach}
       </ul>
-      <a class="link-arrow" href="#services" data-reveal><span>What we do</span>${icon('arrow', 'link-arrow__icon')}</a>
+      <a class="link-arrow" href="#services-${L.lang}" data-reveal><span>${t.about.link}</span>${icon('arrow', 'link-arrow__icon')}</a>
     </div>
   </div>
 </section>`;

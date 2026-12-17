@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/content.js';
+import { siteAr } from './src/content.ar.js';
 import { renderPage } from './src/layout.js';
 import { header } from './src/components/nav.js';
 import { hero } from './src/components/hero.js';
@@ -52,17 +53,26 @@ fs.cpSync(path.join(root, 'src/assets/img'), path.join(root, 'assets/img'), { re
 fs.cpSync(path.join(root, 'src/assets/fonts'), path.join(root, 'assets/fonts'), { recursive: true });
 
 // 5. markup
-const body = `${header()}
-<main id="main">
-${hero()}
-${about()}
-${services()}
-${work()}
-${why()}
-${processSection()}
-${contact()}
+const LOCALES = [
+  { lang: 'en', dir: 'ltr', t: site },
+  { lang: 'ar', dir: 'rtl', t: siteAr },
+];
+
+const renderLocale = (loc) => `<div class="locale" data-locale="${loc.lang}" lang="${loc.lang}" dir="${loc.dir}">
+${header(loc.t, loc)}
+<main id="main-${loc.lang}">
+${hero(loc.t, loc)}
+${about(loc.t, loc)}
+${services(loc.t, loc)}
+${work(loc.t, loc)}
+${why(loc.t, loc)}
+${processSection(loc.t, loc)}
+${contact(loc.t, loc)}
 </main>
-${footer()}`;
+${footer(loc.t, loc)}
+</div>`;
+
+const body = LOCALES.map(renderLocale).join('\n');
 
 const jsonLd = {
   '@context': 'https://schema.org',

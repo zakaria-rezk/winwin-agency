@@ -1,7 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* set the language before paint so there is no flash of the wrong one */
+(function () {
+  try {
+    var saved = localStorage.getItem('ww-lang');
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    var lang = saved || (String(nav).toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+    var h = document.documentElement;
+    h.setAttribute('data-lang', lang);
+    h.lang = lang;
+    h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  } catch (e) {}
+})();</script>
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Win Win Agency - Creative Digital Marketing Agency in Egypt</title>
@@ -48,9 +60,10 @@
 </div>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span class="progress__bar" data-progress></span></div>
+<div class="locale" data-locale="en" lang="en" dir="ltr">
 <header class="header" data-header>
   <div class="header__inner">
-    <a class="brand " href="#top" aria-label="Win Win Agency - home">
+    <a class="brand " href="#top-en" aria-label="Win Win Agency - home">
   <img class="mark brand__mark" src="./assets/img/logo-mark.png" alt="" width="38" height="38" decoding="async">
   <span class="brand__text">
     <span class="brand__name">win win <em>Agency</em></span>
@@ -59,20 +72,21 @@
 </a>
     <nav class="nav" aria-label="Primary">
       <ul class="nav__list">
-        <li><a class="nav__link" href="#about">About</a></li>
-        <li><a class="nav__link" href="#services">Services</a></li>
-        <li><a class="nav__link" href="#work">Work</a></li>
-        <li><a class="nav__link" href="#why">Why us</a></li>
-        <li><a class="nav__link" href="#process">Process</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="nav__link" href="#about-en">About</a></li>
+        <li><a class="nav__link" href="#services-en">Services</a></li>
+        <li><a class="nav__link" href="#work-en">Work</a></li>
+        <li><a class="nav__link" href="#why-en">Why us</a></li>
+        <li><a class="nav__link" href="#process-en">Process</a></li>
+        <li><a class="nav__link" href="#contact-en">Contact</a></li>
       </ul>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--primary btn--sm" href="#contact">
+      <button class="lang" type="button" data-lang-switch lang="ar" aria-label="View the site in Arabic">العربية</button>
+      <a class="btn btn--primary btn--sm" href="#contact-en">
         <span>Start a project</span>
         <svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
       </a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu-en" data-burger>
         <span class="burger__label">Menu</span>
         <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -80,27 +94,27 @@
   </div>
 </header>
 
-<div class="mmenu" id="mobile-menu" data-mmenu hidden>
+<div class="mmenu" id="mobile-menu-en" data-mmenu hidden>
   <div class="mmenu__inner">
     <p class="mmenu__eyebrow">Creative digital marketing agency - Egypt</p>
     <nav aria-label="Mobile">
       <ul class="mmenu__list">
-        <li style="--i:0"><a class="mmenu__link" href="#about"><span class="mmenu__index">01</span><span class="mmenu__label">About</span></a></li>
-        <li style="--i:1"><a class="mmenu__link" href="#services"><span class="mmenu__index">02</span><span class="mmenu__label">Services</span></a></li>
-        <li style="--i:2"><a class="mmenu__link" href="#work"><span class="mmenu__index">03</span><span class="mmenu__label">Work</span></a></li>
-        <li style="--i:3"><a class="mmenu__link" href="#why"><span class="mmenu__index">04</span><span class="mmenu__label">Why us</span></a></li>
-        <li style="--i:4"><a class="mmenu__link" href="#process"><span class="mmenu__index">05</span><span class="mmenu__label">Process</span></a></li>
-        <li style="--i:5"><a class="mmenu__link" href="#contact"><span class="mmenu__index">06</span><span class="mmenu__label">Contact</span></a></li>
+        <li style="--i:0"><a class="mmenu__link" href="#about-en"><span class="mmenu__index">01</span><span class="mmenu__label">About</span></a></li>
+        <li style="--i:1"><a class="mmenu__link" href="#services-en"><span class="mmenu__index">02</span><span class="mmenu__label">Services</span></a></li>
+        <li style="--i:2"><a class="mmenu__link" href="#work-en"><span class="mmenu__index">03</span><span class="mmenu__label">Work</span></a></li>
+        <li style="--i:3"><a class="mmenu__link" href="#why-en"><span class="mmenu__index">04</span><span class="mmenu__label">Why us</span></a></li>
+        <li style="--i:4"><a class="mmenu__link" href="#process-en"><span class="mmenu__index">05</span><span class="mmenu__label">Process</span></a></li>
+        <li style="--i:5"><a class="mmenu__link" href="#contact-en"><span class="mmenu__index">06</span><span class="mmenu__label">Contact</span></a></li>
       </ul>
     </nav>
     <div class="mmenu__foot">
-      <a class="btn btn--primary" href="#contact"><span>Let's Work Together</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
-      <p class="mmenu__tag">Together We Make It</p>
+      <a class="btn btn--primary" href="#contact-en"><span>Let's Work Together</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
+      <p class="mmenu__tag">Creative digital marketing agency</p>
     </div>
   </div>
 </div>
-<main id="main">
-<section class="hero" id="top">
+<main id="main-en">
+<section class="hero" id="top-en">
   <div class="hero__backdrop" aria-hidden="true">
     <span class="hero__blob hero__blob--1"></span>
     <span class="hero__blob hero__blob--2"></span>
@@ -116,10 +130,10 @@
       </h1>
       <p class="hero__support" data-hero="support">We help ambitious brands grow through creative strategies, powerful digital experiences, and marketing that makes an impact.</p>
       <div class="hero__actions" data-hero="actions">
-        <a class="btn btn--primary" href="#contact">
+        <a class="btn btn--primary" href="#contact-en">
           <span>Let's Work Together</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
         </a>
-        <a class="btn btn--ghost" href="#work">
+        <a class="btn btn--ghost" href="#work-en">
           <span>Explore Our Work</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
       </div>
@@ -140,8 +154,8 @@
         </div>
         <div class="visual__badge" data-float="0.35" aria-hidden="true">
           <svg viewBox="0 0 140 140" class="visual__badgeSvg">
-            <defs><path id="badgeCircle" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"></path></defs>
-            <text><textPath href="#badgeCircle" startOffset="0">TOGETHER · WE · MAKE · IT · WIN WIN ·</textPath></text>
+            <defs><path id="badgeCircle-en" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"></path></defs>
+            <text><textPath href="#badgeCircle-en" startOffset="0">TOGETHER · WE · MAKE · IT · WIN WIN ·</textPath></text>
           </svg>
           <span class="visual__badgeCore"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
         </div>
@@ -161,7 +175,7 @@
     <span class="marquee__group"><span class="marquee__item">Social Media Management<i class="marquee__dot"></i></span><span class="marquee__item">Digital Marketing Strategy<i class="marquee__dot"></i></span><span class="marquee__item">Paid Advertising<i class="marquee__dot"></i></span><span class="marquee__item">Branding & Visual Identity<i class="marquee__dot"></i></span><span class="marquee__item">Graphic Design<i class="marquee__dot"></i></span><span class="marquee__item">Content Creation<i class="marquee__dot"></i></span></span><span class="marquee__group"><span class="marquee__item">Social Media Management<i class="marquee__dot"></i></span><span class="marquee__item">Digital Marketing Strategy<i class="marquee__dot"></i></span><span class="marquee__item">Paid Advertising<i class="marquee__dot"></i></span><span class="marquee__item">Branding & Visual Identity<i class="marquee__dot"></i></span><span class="marquee__item">Graphic Design<i class="marquee__dot"></i></span><span class="marquee__item">Content Creation<i class="marquee__dot"></i></span></span>
   </div>
 </div>
-<section class="section about" id="about">
+<section class="section about" id="about-en">
   <div class="container about__grid">
     <div class="about__aside">
       <p class="section-label" data-reveal>01 - The studio</p>
@@ -203,11 +217,11 @@
         </div>
       </li>
       </ul>
-      <a class="link-arrow" href="#services" data-reveal><span>What we do</span><svg class="icon link-arrow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <a class="link-arrow" href="#services-en" data-reveal><span>What we do</span><svg class="icon link-arrow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
-<section class="section services" id="services">
+<section class="section services" id="services-en">
   <div class="container">
     <header class="section-head">
       <p class="section-label" data-reveal>02 - Services</p>
@@ -340,7 +354,7 @@
     </div>
   </div>
 </section>
-<section class="section work" id="work">
+<section class="section work" id="work-en">
   <div class="container">
     <header class="section-head">
       <p class="section-label" data-reveal>03 - Selected work</p>
@@ -362,7 +376,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-01.webp" type="image/webp">
-              <img src="./assets/img/work/work-01.jpg" alt="Sample placeholder visual: campaign design" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-01.jpg" alt="Sample placeholder visual: Campaign design" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -378,7 +392,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-02.webp" type="image/webp">
-              <img src="./assets/img/work/work-02.jpg" alt="Sample placeholder visual: identity system" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-02.jpg" alt="Sample placeholder visual: Identity system" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -394,7 +408,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-03.webp" type="image/webp">
-              <img src="./assets/img/work/work-03.jpg" alt="Sample placeholder visual: ad creative" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-03.jpg" alt="Sample placeholder visual: Ad creative" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -410,7 +424,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-04.webp" type="image/webp">
-              <img src="./assets/img/work/work-04.jpg" alt="Sample placeholder visual: key visual" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-04.jpg" alt="Sample placeholder visual: Key visual" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -426,7 +440,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-05.webp" type="image/webp">
-              <img src="./assets/img/work/work-05.jpg" alt="Sample placeholder visual: post series" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-05.jpg" alt="Sample placeholder visual: Post series" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -442,7 +456,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-06.webp" type="image/webp">
-              <img src="./assets/img/work/work-06.jpg" alt="Sample placeholder visual: mark exploration" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-06.jpg" alt="Sample placeholder visual: Mark exploration" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -458,7 +472,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-07.webp" type="image/webp">
-              <img src="./assets/img/work/work-07.jpg" alt="Sample placeholder visual: launch campaign" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-07.jpg" alt="Sample placeholder visual: Launch campaign" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -474,7 +488,7 @@
           <span class="tile__media">
             <picture>
               <source srcset="./assets/img/work/work-08.webp" type="image/webp">
-              <img src="./assets/img/work/work-08.jpg" alt="Sample placeholder visual: paid social set" loading="lazy" decoding="async">
+              <img src="./assets/img/work/work-08.jpg" alt="Sample placeholder visual: Paid social set" loading="lazy" decoding="async">
             </picture>
           </span>
           <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
@@ -489,19 +503,19 @@
     <p class="work__note" data-reveal><svg class="icon work__noteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg> Every tile is a sample visual, clearly marked as a placeholder. Real campaign work replaces them as soon as the agency supplies the files.</p>
   </div>
 
-  <dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightbox-title">
+  <dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightbox-title-en">
     <div class="lightbox__inner">
       <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close preview"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <img class="lightbox__img" src="" alt="" data-lightbox-img>
       <div class="lightbox__meta">
         <p class="lightbox__flag">Placeholder</p>
-        <h3 class="lightbox__title" id="lightbox-title" data-lightbox-title>Sample visual</h3>
-        <p class="lightbox__text">This is a licensed stock visual standing in for the agency's real work. Nothing here is presented as a client project.</p>
+        <h3 class="lightbox__title" id="lightbox-title-en" data-lightbox-title>Sample visual</h3>
+        <p class="lightbox__text">This is a licensed stock visual standing in for the agency’s real work. Nothing here is presented as a client project.</p>
       </div>
     </div>
   </dialog>
 </section>
-<section class="section why" id="why">
+<section class="section why" id="why-en">
   <span class="why__glow" aria-hidden="true"></span>
   <div class="container">
     <header class="section-head section-head--dark">
@@ -550,13 +564,13 @@
     </ul>
   </div>
 </section>
-<section class="section process" id="process">
+<section class="section process" id="process-en">
   <div class="process__pin" data-process-pin>
     <div class="container process__inner">
       <header class="process__head">
         <p class="section-label" data-reveal>05 - Process</p>
         <h2 class="section-title" data-reveal>A simple way<br>of working.</h2>
-        <p class="process__hint" data-reveal>Scroll to follow the four steps &rarr;</p>
+        <p class="process__hint" data-reveal>Scroll to follow the four steps</p>
       </header>
       <div class="process__track" data-process-track>
         <article class="step" data-step>
@@ -595,7 +609,7 @@
     </div>
   </div>
 </section>
-<section class="section contact" id="contact">
+<section class="section contact" id="contact-en">
   <span class="contact__glow" aria-hidden="true"></span>
   <div class="container contact__grid">
     <div class="contact__formWrap">
@@ -603,32 +617,32 @@
       <h2 class="contact__title" data-reveal>Ready to Make Your Brand Stand Out?</h2>
       <p class="contact__support" data-reveal>Tell us about the brand and what you want it to achieve. We will come back with a direction, not a sales pitch.</p>
 
-      <form class="form" data-form novalidate data-endpoint="">
+      <form class="form" data-form novalidate data-endpoint="" data-msg-name="Please tell us your name." data-msg-email="Please use a valid email address." data-msg-check="Please check the highlighted fields." data-msg-notconnected="This form is not connected to an inbox yet, so nothing was sent. The agency’s email and WhatsApp go live as soon as they are added." data-msg-sending="Sending..." data-msg-sent="Thank you, {name}. Your message is with the agency." data-msg-failed="That did not go through. Please try again, or reach the agency on Facebook." data-msg-whatsapp="The WhatsApp number is not connected yet. Once the agency adds it, this button opens a direct chat.">
         <div class="form__row">
           <div class="field">
-            <label for="field-name">Name</label>
-            <input id="field-name" name="name" type="text" autocomplete="name" required>
-            <span class="field__error" data-error-for="name"></span>
+            <label for="field-name-en">Name</label>
+            <input id="field-name-en" name="name" type="text" autocomplete="name" required>
+            <span class="field__error" data-error-for="name-en"></span>
           </div>
           <div class="field">
-            <label for="field-email">Email</label>
-            <input id="field-email" name="email" type="email" autocomplete="email" required>
-            <span class="field__error" data-error-for="email"></span>
+            <label for="field-email-en">Email</label>
+            <input id="field-email-en" name="email" type="email" autocomplete="email" required>
+            <span class="field__error" data-error-for="email-en"></span>
           </div>
         </div>
         <div class="form__row">
           <div class="field">
-            <label for="field-phone">Phone number</label>
-            <input id="field-phone" name="phone" type="tel" autocomplete="tel">
+            <label for="field-phone-en">Phone number</label>
+            <input id="field-phone-en" name="phone" type="tel" autocomplete="tel">
           </div>
           <div class="field">
-            <label for="field-company">Company name</label>
-            <input id="field-company" name="company" type="text" autocomplete="organization">
+            <label for="field-company-en">Company name</label>
+            <input id="field-company-en" name="company" type="text" autocomplete="organization">
           </div>
         </div>
         <div class="field field--full">
-          <label for="field-service">Required service</label>
-          <select id="field-service" name="service">
+          <label for="field-service-en">Required service</label>
+          <select id="field-service-en" name="service">
             <option value="Not sure yet">Not sure yet</option>
             <option value="Social Media Management">Social Media Management</option>
             <option value="Digital Marketing Strategy">Digital Marketing Strategy</option>
@@ -639,8 +653,8 @@
           </select>
         </div>
         <div class="field field--full">
-          <label for="field-brief">Project description</label>
-          <textarea id="field-brief" name="brief" rows="4" placeholder="Where the brand is now, what you want it to do next, timing and budget range if you have them."></textarea>
+          <label for="field-brief-en">Project description</label>
+          <textarea id="field-brief-en" name="brief" rows="4" placeholder="Where the brand is now, what you want it to do next, timing and budget range if you have them."></textarea>
         </div>
         <div class="form__foot">
           <button class="btn btn--primary" type="submit"><span>Send message</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></button>
@@ -679,7 +693,7 @@
 <footer class="footer">
   <div class="container footer__inner">
     <div class="footer__brand">
-      <a class="brand " href="#top" aria-label="Win Win Agency - home">
+      <a class="brand " href="#top-en" aria-label="Win Win Agency - home">
   <img class="mark brand__mark" src="./assets/img/logo-mark.png" alt="" width="48" height="48" decoding="async">
   <span class="brand__text">
     <span class="brand__name">win win <em>Agency</em></span>
@@ -694,23 +708,23 @@
     <nav class="footer__col" aria-label="Footer">
       <h2 class="footer__head">Explore</h2>
       <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#why">Why us</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about-en">About</a></li>
+          <li><a href="#services-en">Services</a></li>
+          <li><a href="#work-en">Work</a></li>
+          <li><a href="#why-en">Why us</a></li>
+          <li><a href="#process-en">Process</a></li>
+          <li><a href="#contact-en">Contact</a></li>
       </ul>
     </nav>
     <div class="footer__col">
       <h2 class="footer__head">Services</h2>
       <ul>
-          <li><a href="#services">Social Media Management</a></li>
-          <li><a href="#services">Digital Marketing Strategy</a></li>
-          <li><a href="#services">Paid Advertising Campaigns</a></li>
-          <li><a href="#services">Branding & Visual Identity</a></li>
-          <li><a href="#services">Graphic Design & Creative Content</a></li>
-          <li><a href="#services">Content Creation</a></li>
+          <li><a href="#services-en">Social Media Management</a></li>
+          <li><a href="#services-en">Digital Marketing Strategy</a></li>
+          <li><a href="#services-en">Paid Advertising Campaigns</a></li>
+          <li><a href="#services-en">Branding & Visual Identity</a></li>
+          <li><a href="#services-en">Graphic Design & Creative Content</a></li>
+          <li><a href="#services-en">Content Creation</a></li>
       </ul>
     </div>
     <div class="footer__col">
@@ -723,9 +737,691 @@
   <div class="container footer__bar">
     <p>&copy; 2026 Win Win Agency. All rights reserved.</p>
     <p class="footer__tag">Together We Make It</p>
-    <a class="footer__top" href="#top">Back to top <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
+    <a class="footer__top" href="#top-en">Back to top <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
   </div>
 </footer>
+</div>
+<div class="locale" data-locale="ar" lang="ar" dir="rtl">
+<header class="header" data-header>
+  <div class="header__inner">
+    <a class="brand " href="#top-ar" aria-label="Win Win Agency - home">
+  <img class="mark brand__mark" src="./assets/img/logo-mark.png" alt="" width="38" height="38" decoding="async">
+  <span class="brand__text">
+    <span class="brand__name">win win <em>Agency</em></span>
+    
+  </span>
+</a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#about-ar">مين إحنا</a></li>
+        <li><a class="nav__link" href="#services-ar">خدماتنا</a></li>
+        <li><a class="nav__link" href="#work-ar">شغلنا</a></li>
+        <li><a class="nav__link" href="#why-ar">ليه إحنا</a></li>
+        <li><a class="nav__link" href="#process-ar">طريقة شغلنا</a></li>
+        <li><a class="nav__link" href="#contact-ar">كلّمنا</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <button class="lang" type="button" data-lang-switch lang="en" aria-label="اعرض الموقع بالإنجليزي">English</button>
+      <a class="btn btn--primary btn--sm" href="#contact-ar">
+        <span>ابدأ مشروع</span>
+        <svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu-ar" data-burger>
+        <span class="burger__label">القائمة</span>
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mobile-menu-ar" data-mmenu hidden>
+  <div class="mmenu__inner">
+    <p class="mmenu__eyebrow">مع بعض نعملها - Egypt</p>
+    <nav aria-label="Mobile">
+      <ul class="mmenu__list">
+        <li style="--i:0"><a class="mmenu__link" href="#about-ar"><span class="mmenu__index">01</span><span class="mmenu__label">مين إحنا</span></a></li>
+        <li style="--i:1"><a class="mmenu__link" href="#services-ar"><span class="mmenu__index">02</span><span class="mmenu__label">خدماتنا</span></a></li>
+        <li style="--i:2"><a class="mmenu__link" href="#work-ar"><span class="mmenu__index">03</span><span class="mmenu__label">شغلنا</span></a></li>
+        <li style="--i:3"><a class="mmenu__link" href="#why-ar"><span class="mmenu__index">04</span><span class="mmenu__label">ليه إحنا</span></a></li>
+        <li style="--i:4"><a class="mmenu__link" href="#process-ar"><span class="mmenu__index">05</span><span class="mmenu__label">طريقة شغلنا</span></a></li>
+        <li style="--i:5"><a class="mmenu__link" href="#contact-ar"><span class="mmenu__index">06</span><span class="mmenu__label">كلّمنا</span></a></li>
+      </ul>
+    </nav>
+    <div class="mmenu__foot">
+      <a class="btn btn--primary" href="#contact-ar"><span>يلا نشتغل مع بعض</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
+      <p class="mmenu__tag">مع بعض نعملها</p>
+    </div>
+  </div>
+</div>
+<main id="main-ar">
+<section class="hero" id="top-ar">
+  <div class="hero__backdrop" aria-hidden="true">
+    <span class="hero__blob hero__blob--1"></span>
+    <span class="hero__blob hero__blob--2"></span>
+    <span class="hero__grid"></span>
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow" data-hero="eyebrow"><span class="eyebrow__dot"></span>وكالة تسويق رقمي إبداعية - مصر</p>
+      <h1 class="hero__title">
+          <span class="hero__line"><span class="hero__lineInner">رؤيتك.</span></span>
+          <span class="hero__line"><span class="hero__lineInner">إبداعنا.</span></span>
+          <span class="hero__line"><span class="hero__lineInner is-serif">نتائج حقيقية.</span></span>
+      </h1>
+      <p class="hero__support" data-hero="support">بنساعد البراندات اللي عندها طموح تكبر، باستراتيجيات إبداعية وتجارب رقمية قوية وتسويق بيسيب أثر.</p>
+      <div class="hero__actions" data-hero="actions">
+        <a class="btn btn--primary" href="#contact-ar">
+          <span>يلا نشتغل مع بعض</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#work-ar">
+          <span>شوف شغلنا</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-hero="visual" data-parallax="0.06">
+      <div class="visual">
+        <span class="visual__halo" aria-hidden="true"></span>
+        <span class="visual__orbit" aria-hidden="true"></span>
+        <canvas class="visual__canvas" data-hero-canvas aria-hidden="true"></canvas>
+        <div class="visual__card visual__card--mark" data-float="1">
+          <img src="./assets/img/logo-mark.png" alt="Win Win Agency logo mark" width="400" height="400" fetchpriority="high" decoding="async">
+        </div>
+        <div class="visual__card visual__card--tag" data-float="0.6">
+          <span class="visual__tagTop">مع بعض</span>
+          <span class="visual__tagBottom">نعملها</span>
+          <span class="visual__tagDot" aria-hidden="true"></span>
+        </div>
+        <div class="visual__badge" data-float="0.35" aria-hidden="true">
+          <svg viewBox="0 0 140 140" class="visual__badgeSvg">
+            <defs><path id="badgeCircle-ar" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"></path></defs>
+            <text><textPath href="#badgeCircle-ar" startOffset="0">TOGETHER · WE · MAKE · IT · WIN WIN ·</textPath></text>
+          </svg>
+          <span class="visual__badgeCore"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
+        </div>
+        <ul class="visual__chips" aria-hidden="true">
+        <li class="visual__chip visual__chip--1">استراتيجية</li>
+        <li class="visual__chip visual__chip--2">هوية</li>
+        <li class="visual__chip visual__chip--3">محتوى</li>
+        <li class="visual__chip visual__chip--4">نمو</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__group"><span class="marquee__item">إدارة السوشيال ميديا<i class="marquee__dot"></i></span><span class="marquee__item">استراتيجية التسويق الرقمي<i class="marquee__dot"></i></span><span class="marquee__item">إعلانات مدفوعة<i class="marquee__dot"></i></span><span class="marquee__item">هوية بصرية<i class="marquee__dot"></i></span><span class="marquee__item">تصميم جرافيك<i class="marquee__dot"></i></span><span class="marquee__item">صناعة محتوى<i class="marquee__dot"></i></span></span><span class="marquee__group"><span class="marquee__item">إدارة السوشيال ميديا<i class="marquee__dot"></i></span><span class="marquee__item">استراتيجية التسويق الرقمي<i class="marquee__dot"></i></span><span class="marquee__item">إعلانات مدفوعة<i class="marquee__dot"></i></span><span class="marquee__item">هوية بصرية<i class="marquee__dot"></i></span><span class="marquee__item">تصميم جرافيك<i class="marquee__dot"></i></span><span class="marquee__item">صناعة محتوى<i class="marquee__dot"></i></span></span>
+  </div>
+</div>
+<section class="section about" id="about-ar">
+  <div class="container about__grid">
+    <div class="about__aside">
+      <p class="section-label" data-reveal>01 - الاستوديو</p>
+      <h2 class="section-title" data-reveal>شريك إبداعي،<br>مش مجرد مورّد.</h2>
+      <figure class="about__figure" data-reveal>
+        <picture>
+          <source srcset="./assets/img/work/studio.webp" type="image/webp">
+          <img src="./assets/img/work/studio.jpg" alt="مصمم بيشتغل على مكتبه جوه استوديو إبداعي" width="1200" height="900" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>شغل جوه الاستوديو.</figcaption>
+      </figure>
+    </div>
+    <div class="about__main">
+      <p class="about__lead" data-reveal>win win Agency وكالة تسويق رقمي إبداعية في مصر. بنساعد الشركات تبني هويتها وتقوّي حضورها الرقمي وتوصل لأهدافها التسويقية.</p>
+      <div class="about__body">
+        <p data-reveal>كل براند بيبدأ من نقطة مختلفة: بيزنس جديد محتاج اسم الناس تفتكره، أو شركة بتكبر ومحتاجة قنواتها تشتغل أكتر، أو منتج محتاج الجمهور الصح يشوفه. بنبدأ من الحقيقة دي، مش من قالب جاهز.</p>
+        <p data-reveal>شغلنا واقع في النقطة اللي الاستراتيجية بتقابل فيها الحرفة. بنتفق على الاتجاه، بنصمم الحاجات اللي بتوصّله، وبنعدّل الاتنين مع بعض كل ما السوق يردّ.</p>
+      </div>
+      <ul class="approach">
+      <li class="approach__item" data-reveal>
+        <span class="approach__index">01</span>
+        <div>
+          <h3 class="approach__title">الهوية الأول</h3>
+          <p class="approach__text">قبل أي بوست، بنحدد البراند بيمثل إيه وإزاي لازم يبان ويتكلم.</p>
+        </div>
+      </li>
+      <li class="approach__item" data-reveal>
+        <span class="approach__index">02</span>
+        <div>
+          <h3 class="approach__title">مبنية على استراتيجية</h3>
+          <p class="approach__text">قرارات المحتوى والإعلانات والتصميم بتمشي ورا خطة مربوطة بالأهداف اللي اتفقنا عليها معاك.</p>
+        </div>
+      </li>
+      <li class="approach__item" data-reveal>
+        <span class="approach__index">03</span>
+        <div>
+          <h3 class="approach__title">معمولة تكمل</h3>
+          <p class="approach__text">بنراجع اللي الشغل بيعمله فعلًا وبنطوّره، بدل ما نكرر نفس الشهر تاني.</p>
+        </div>
+      </li>
+      </ul>
+      <a class="link-arrow" href="#services-ar" data-reveal><span>بنعمل إيه</span><svg class="icon link-arrow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="section services" id="services-ar">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-label" data-reveal>02 - الخدمات</p>
+      <div class="section-head__row">
+        <h2 class="section-title" data-reveal>ست خدمات،<br>نظام واحد.</h2>
+        <p class="section-intro" data-reveal>خد خدمة واحدة، أو سيبهم يشتغلوا مع بعض كنظام واحد للبراند. كل خدمة بنبنيها حول اللي البيزنس محتاجه في مرحلته.</p>
+      </div>
+    </header>
+    <div class="services__grid">
+      <article class="service" data-reveal>
+        <div class="service__top">
+          <span class="service__index">01</span>
+          <span class="service__icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg></span>
+        </div>
+        <h3 class="service__title">إدارة السوشيال ميديا</h3>
+        <p class="service__text">بندير قنواتك يوم بيوم: الخطة والنشر والمجتمع والتقارير.</p>
+        <button class="service__more" type="button" aria-expanded="false" aria-controls="service-detail-social-media-management" data-accordion>
+          <span class="service__moreLabel">اعرف أكتر</span>
+          <svg class="icon service__moreIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <div class="service__detail" id="service-detail-social-media-management" hidden>
+          <ul class="service__list">
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تقويم محتوى وجدول نشر</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>كتابة الكلام بصوت البراند</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>إدارة الكومنتات والردود</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>مراجعة أداء كل شهر</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service" data-reveal>
+        <div class="service__top">
+          <span class="service__index">02</span>
+          <span class="service__icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></svg></span>
+        </div>
+        <h3 class="service__title">استراتيجية التسويق الرقمي</h3>
+        <p class="service__text">اتجاه واضح للبراند يوصل لجمهوره إزاي، وإيه اللي بنعتبره نجاح.</p>
+        <button class="service__more" type="button" aria-expanded="false" aria-controls="service-detail-digital-marketing-strategy" data-accordion>
+          <span class="service__moreLabel">اعرف أكتر</span>
+          <svg class="icon service__moreIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <div class="service__detail" id="service-detail-digital-marketing-strategy" hidden>
+          <ul class="service__list">
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>بحث الجمهور والمنافسين</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>خطة القنوات والرسائل الأساسية</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تحديد الأهداف والأرقام اللي بنتابعها</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>خريطة طريق ومخطط ميزانية</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service" data-reveal>
+        <div class="service__top">
+          <span class="service__index">03</span>
+          <span class="service__icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></span>
+        </div>
+        <h3 class="service__title">حملات إعلانية مدفوعة</h3>
+        <p class="service__text">شراء مساحات إعلانية على المنصات اللي جمهورك بيقضي وقته عليها فعلًا.</p>
+        <button class="service__more" type="button" aria-expanded="false" aria-controls="service-detail-paid-advertising" data-accordion>
+          <span class="service__moreLabel">اعرف أكتر</span>
+          <svg class="icon service__moreIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <div class="service__detail" id="service-detail-paid-advertising" hidden>
+          <ul class="service__list">
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>إعداد الحملة واستهداف الجمهور</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تصميمات معمولة لكل مكان عرض</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>اختبار الكلام والتصميمات والعروض</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>إدارة الميزانية وتقارير الأداء</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service" data-reveal>
+        <div class="service__top">
+          <span class="service__index">04</span>
+          <span class="service__icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2 20 9l-8 11.8L4 9z"/><path d="M4 9h16M9.2 9 12 3.2 14.8 9 12 20.8z"/></svg></span>
+        </div>
+        <h3 class="service__title">البراند والهوية البصرية</h3>
+        <p class="service__text">الشعار والألوان والقواعد اللي بتخلي البراند معروف من أول نظرة.</p>
+        <button class="service__more" type="button" aria-expanded="false" aria-controls="service-detail-branding-identity" data-accordion>
+          <span class="service__moreLabel">اعرف أكتر</span>
+          <svg class="icon service__moreIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <div class="service__detail" id="service-detail-branding-identity" hidden>
+          <ul class="service__list">
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تصميم الشعار والرمز</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>نظام الألوان والخطوط والتنسيق</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>دليل الهوية</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تطبيقات: مطبوعات، تغليف، قوالب</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service" data-reveal>
+        <div class="service__top">
+          <span class="service__index">05</span>
+          <span class="service__icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L20 8a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M14.5 5.5 18.5 9.5"/></svg></span>
+        </div>
+        <h3 class="service__title">تصميم جرافيك ومحتوى إبداعي</h3>
+        <p class="service__text">الشغل التصميمي اليومي اللي بيخلي شكل البراند حادّ في كل مكان بيبان فيه.</p>
+        <button class="service__more" type="button" aria-expanded="false" aria-controls="service-detail-graphic-design" data-accordion>
+          <span class="service__moreLabel">اعرف أكتر</span>
+          <svg class="icon service__moreIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <div class="service__detail" id="service-detail-graphic-design" hidden>
+          <ul class="service__list">
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تصميم بوستات وستوريز</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تصميمات رئيسية للحملات</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>مطبوعات ومواد رقمية</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>إعلانات بكل المقاسات</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service" data-reveal>
+        <div class="service__top">
+          <span class="service__index">06</span>
+          <span class="service__icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3l1.6-2.6h7.8L17.5 8.5h3v10h-17z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span>
+        </div>
+        <h3 class="service__title">صناعة المحتوى</h3>
+        <p class="service__text">بنصوّر ونكتب المحتوى اللي بيملّي التقويم وبيخلّي الناس مركزة.</p>
+        <button class="service__more" type="button" aria-expanded="false" aria-controls="service-detail-content-creation" data-accordion>
+          <span class="service__moreLabel">اعرف أكتر</span>
+          <svg class="icon service__moreIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <div class="service__detail" id="service-detail-content-creation" hidden>
+          <ul class="service__list">
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تصوير فوتوغرافي وفيديو</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>كتابة الكلام والتعليقات</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>مونتاج فيديوهات قصيرة</span></li>
+            <li><svg class="icon service__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg><span>تخطيط المحتوى وقوائم التصوير</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section work" id="work-ar">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-label" data-reveal>03 - شغلنا</p>
+      <div class="section-head__row">
+        <h2 class="section-title" data-reveal>شغل يستاهل<br>النظرة التانية.</h2>
+        <p class="section-intro" data-reveal>القسم ده مخصص لشغل الوكالة الحقيقي. كل بطاقة تحت نموذج مؤقت ومكتوب عليها كده بوضوح: مفيش هنا أي مشروع أو عميل أو حملة بننسبها لنفسنا قبل ما الملفات الحقيقية توصل.</p>
+      </div>
+    </header>
+    <div class="filters" role="group" aria-label="فلتر الشغل حسب النوع" data-reveal>
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">الكل</button>
+        <button class="filter" type="button" data-filter="social" aria-pressed="false">سوشيال ميديا</button>
+        <button class="filter" type="button" data-filter="branding" aria-pressed="false">براند</button>
+        <button class="filter" type="button" data-filter="ads" aria-pressed="false">إعلان</button>
+        <button class="filter" type="button" data-filter="campaigns" aria-pressed="false">حملات</button>
+    </div>
+    <div class="work__grid" data-work-grid>
+      <figure class="tile tile--tall" data-category="social" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-01.jpg" data-category-label="سوشيال ميديا" data-kind="تصميم حملة">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-01.webp" type="image/webp">
+              <img src="./assets/img/work/work-01.jpg" alt="نموذج بصري مؤقت: تصميم حملة" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">سوشيال ميديا</span>
+            <span class="tile__kind">تصميم حملة</span>
+          </span>
+        </button>
+      </figure>
+      <figure class="tile tile--short" data-category="branding" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-02.jpg" data-category-label="براند" data-kind="نظام هوية">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-02.webp" type="image/webp">
+              <img src="./assets/img/work/work-02.jpg" alt="نموذج بصري مؤقت: نظام هوية" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">براند</span>
+            <span class="tile__kind">نظام هوية</span>
+          </span>
+        </button>
+      </figure>
+      <figure class="tile tile--short" data-category="ads" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-03.jpg" data-category-label="إعلان" data-kind="تصميم إعلاني">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-03.webp" type="image/webp">
+              <img src="./assets/img/work/work-03.jpg" alt="نموذج بصري مؤقت: تصميم إعلاني" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">إعلان</span>
+            <span class="tile__kind">تصميم إعلاني</span>
+          </span>
+        </button>
+      </figure>
+      <figure class="tile tile--short" data-category="campaigns" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-04.jpg" data-category-label="حملات" data-kind="تصميم رئيسي">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-04.webp" type="image/webp">
+              <img src="./assets/img/work/work-04.jpg" alt="نموذج بصري مؤقت: تصميم رئيسي" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">حملات</span>
+            <span class="tile__kind">تصميم رئيسي</span>
+          </span>
+        </button>
+      </figure>
+      <figure class="tile tile--short" data-category="social" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-05.jpg" data-category-label="سوشيال ميديا" data-kind="سلسلة بوستات">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-05.webp" type="image/webp">
+              <img src="./assets/img/work/work-05.jpg" alt="نموذج بصري مؤقت: سلسلة بوستات" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">سوشيال ميديا</span>
+            <span class="tile__kind">سلسلة بوستات</span>
+          </span>
+        </button>
+      </figure>
+      <figure class="tile tile--short" data-category="branding" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-06.jpg" data-category-label="براند" data-kind="استكشاف الشعار">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-06.webp" type="image/webp">
+              <img src="./assets/img/work/work-06.jpg" alt="نموذج بصري مؤقت: استكشاف الشعار" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">براند</span>
+            <span class="tile__kind">استكشاف الشعار</span>
+          </span>
+        </button>
+      </figure>
+      <figure class="tile tile--wide" data-category="campaigns" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-07.jpg" data-category-label="حملات" data-kind="حملة إطلاق">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-07.webp" type="image/webp">
+              <img src="./assets/img/work/work-07.jpg" alt="نموذج بصري مؤقت: حملة إطلاق" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">حملات</span>
+            <span class="tile__kind">حملة إطلاق</span>
+          </span>
+        </button>
+      </figure>
+      <figure class="tile tile--wide" data-category="ads" data-reveal>
+        <button class="tile__button" type="button" data-lightbox data-img="./assets/img/work/work-08.jpg" data-category-label="إعلان" data-kind="مجموعة إعلانات">
+          <span class="tile__media">
+            <picture>
+              <source srcset="./assets/img/work/work-08.webp" type="image/webp">
+              <img src="./assets/img/work/work-08.jpg" alt="نموذج بصري مؤقت: مجموعة إعلانات" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="tile__overlay" aria-hidden="true"><span class="tile__open"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span></span>
+          <span class="tile__flag">نموذج مؤقت</span>
+          <span class="tile__meta">
+            <span class="tile__cat">إعلان</span>
+            <span class="tile__kind">مجموعة إعلانات</span>
+          </span>
+        </button>
+      </figure>
+    </div>
+    <p class="work__note" data-reveal><svg class="icon work__noteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg> كل بطاقة هنا نموذج بصري مؤقت ومكتوب عليها كده. بتتبدل بشغل الحملات الحقيقي أول ما الوكالة تبعته.</p>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightbox-title-ar">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="اقفل المعاينة"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img class="lightbox__img" src="" alt="" data-lightbox-img>
+      <div class="lightbox__meta">
+        <p class="lightbox__flag">نموذج مؤقت</p>
+        <h3 class="lightbox__title" id="lightbox-title-ar" data-lightbox-title>نموذج بصري</h3>
+        <p class="lightbox__text">دي صورة مرخّصة بنستخدمها مؤقتًا بدل شغل الوكالة الحقيقي. مفيش حاجة هنا بنقدمها كمشروع لعميل.</p>
+      </div>
+    </div>
+  </dialog>
+</section>
+<section class="section why" id="why-ar">
+  <span class="why__glow" aria-hidden="true"></span>
+  <div class="container">
+    <header class="section-head section-head--dark">
+      <p class="section-label" data-reveal>04 - ليه win win</p>
+      <div class="section-head__row">
+        <h2 class="section-title" data-reveal>اللي بتاخده<br>لما نشتغل مع بعض.</h2>
+      </div>
+    </header>
+    <ul class="why__grid">
+      <li class="why__item" data-reveal>
+        <span class="why__num" data-count="1">01</span>
+        <h3 class="why__title">تفكير إبداعي</h3>
+        <p class="why__text">أفكار طالعة من قصة البراند نفسه، مش من آخر حملة شفناها.</p>
+        <span class="why__spark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
+      </li>
+      <li class="why__item" data-reveal>
+        <span class="why__num" data-count="2">02</span>
+        <h3 class="why__title">تسويق باستراتيجية</h3>
+        <p class="why__text">كل قرار إبداعي بيرد على سؤال عن الجمهور أو العرض أو الهدف.</p>
+        <span class="why__spark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
+      </li>
+      <li class="why__item" data-reveal>
+        <span class="why__num" data-count="3">03</span>
+        <h3 class="why__title">حلول على مقاسك</h3>
+        <p class="why__text">مفيش باكدجات جاهزة بتتكرر. الخطة بتتكتب لسوقك وميزانيتك والمرحلة اللي إنت فيها.</p>
+        <span class="why__spark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
+      </li>
+      <li class="why__item" data-reveal>
+        <span class="why__num" data-count="4">04</span>
+        <h3 class="why__title">اهتمام بالتفاصيل</h3>
+        <p class="why__text">قصّة الصورة وصياغة الكومنت بياخدوا نفس الاهتمام اللي بياخده الفكرة الكبيرة.</p>
+        <span class="why__spark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
+      </li>
+      <li class="why__item" data-reveal>
+        <span class="why__num" data-count="5">05</span>
+        <h3 class="why__title">شغل على النتايج</h3>
+        <p class="why__text">بنتفق على اللي بنقيسه قبل ما نبدأ، وبنقول الحقيقة في التقرير.</p>
+        <span class="why__spark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
+      </li>
+      <li class="why__item" data-reveal>
+        <span class="why__num" data-count="6">06</span>
+        <h3 class="why__title">فاهمين شغلك</h3>
+        <p class="why__text">بنتعلم البيزنس بيكسب فلوسه إزاي قبل ما نقترح يتسوّق إزاي.</p>
+        <span class="why__spark" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/></svg></span>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="section process" id="process-ar">
+  <div class="process__pin" data-process-pin>
+    <div class="container process__inner">
+      <header class="process__head">
+        <p class="section-label" data-reveal>05 - طريقة شغلنا</p>
+        <h2 class="section-title" data-reveal>طريقة بسيطة<br>للشغل.</h2>
+        <p class="process__hint" data-reveal>انزل تحت تتابع الخطوات الأربعة</p>
+      </header>
+      <div class="process__track" data-process-track>
+        <article class="step" data-step>
+        <div class="step__head">
+          <span class="step__num" data-count="1">01</span>
+          <span class="step__line" aria-hidden="true"></span>
+        </div>
+        <h3 class="step__title">بنكتشف</h3>
+        <p class="step__text">بنفهم شغل العميل وأهدافه قبل ما نصمم أي حاجة.</p>
+      </article>
+        <article class="step" data-step>
+        <div class="step__head">
+          <span class="step__num" data-count="2">02</span>
+          <span class="step__line" aria-hidden="true"></span>
+        </div>
+        <h3 class="step__title">بنخطط</h3>
+        <p class="step__text">بنبني استراتيجية التسويق المناسبة للبيزنس ده والجمهور ده والميزانية دي.</p>
+      </article>
+        <article class="step" data-step>
+        <div class="step__head">
+          <span class="step__num" data-count="3">03</span>
+          <span class="step__line" aria-hidden="true"></span>
+        </div>
+        <h3 class="step__title">بننفّذ</h3>
+        <p class="step__text">بنطلع المحتوى الإبداعي وبنشغّل الحملات اللي بتحمل الاستراتيجية.</p>
+      </article>
+        <article class="step" data-step>
+        <div class="step__head">
+          <span class="step__num" data-count="4">04</span>
+          <span class="step__line" aria-hidden="true"></span>
+        </div>
+        <h3 class="step__title">بنكبّر</h3>
+        <p class="step__text">بنحلل الأداء وبنطوّر اللي الشغل بيعمله على طول.</p>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section contact" id="contact-ar">
+  <span class="contact__glow" aria-hidden="true"></span>
+  <div class="container contact__grid">
+    <div class="contact__formWrap">
+      <p class="section-label" data-reveal>06 - كلّمنا</p>
+      <h2 class="contact__title" data-reveal>جاهز تخلي براندك يبان؟</h2>
+      <p class="contact__support" data-reveal>قوللنا عن البراند وإيه اللي عايزه يوصل له. هنرجعلك باتجاه واضح، مش بعرض بيع.</p>
+
+      <form class="form" data-form novalidate data-endpoint="" data-msg-name="اكتب اسمك لو سمحت." data-msg-email="اكتب إيميل صحيح لو سمحت." data-msg-check="راجع الحقول المعلّمة." data-msg-notconnected="الفورم ده لسه مش متوصل بصندوق بريد، فمفيش حاجة اتبعتت. هيشتغل أول ما بيانات الوكالة تتضاف." data-msg-sending="بيتبعت..." data-msg-sent="شكرًا يا {name}. رسالتك وصلت للوكالة." data-msg-failed="الإرسال مامشيش. جرّب تاني، أو كلّم الوكالة على فيسبوك." data-msg-whatsapp="رقم الواتساب لسه مش متوصل. أول ما يتضاف، الزرار ده هيفتح شات مباشر.">
+        <div class="form__row">
+          <div class="field">
+            <label for="field-name-ar">الاسم</label>
+            <input id="field-name-ar" name="name" type="text" autocomplete="name" required>
+            <span class="field__error" data-error-for="name-ar"></span>
+          </div>
+          <div class="field">
+            <label for="field-email-ar">الإيميل</label>
+            <input id="field-email-ar" name="email" type="email" autocomplete="email" required>
+            <span class="field__error" data-error-for="email-ar"></span>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="field-phone-ar">رقم الموبايل</label>
+            <input id="field-phone-ar" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="field-company-ar">اسم الشركة</label>
+            <input id="field-company-ar" name="company" type="text" autocomplete="organization">
+          </div>
+        </div>
+        <div class="field field--full">
+          <label for="field-service-ar">الخدمة المطلوبة</label>
+          <select id="field-service-ar" name="service">
+            <option value="لسه مش محدد">لسه مش محدد</option>
+            <option value="إدارة السوشيال ميديا">إدارة السوشيال ميديا</option>
+            <option value="استراتيجية التسويق الرقمي">استراتيجية التسويق الرقمي</option>
+            <option value="حملات إعلانية مدفوعة">حملات إعلانية مدفوعة</option>
+            <option value="البراند والهوية البصرية">البراند والهوية البصرية</option>
+            <option value="تصميم جرافيك ومحتوى إبداعي">تصميم جرافيك ومحتوى إبداعي</option>
+            <option value="صناعة المحتوى">صناعة المحتوى</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for="field-brief-ar">وصف المشروع</label>
+          <textarea id="field-brief-ar" name="brief" rows="4" placeholder="البراند واقف فين دلوقتي، والخطوة الجاية إيه، والتوقيت والميزانية لو محددين."></textarea>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--primary" type="submit"><span>ابعت الرسالة</span><svg class="icon btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></button>
+          <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+        </div>
+      </form>
+    </div>
+
+    <aside class="contact__aside" data-reveal>
+      <div class="contact__card">
+        <p class="contact__cardLabel">تواصل مباشر</p>
+        <button class="contact__action" type="button" data-pending="whatsapp">
+        <span class="contact__actionIcon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.5-3.9A8 8 0 1 1 20 11.6z"/><path d="M9 8.8c0 3 2.4 5.4 5.4 5.4.6 0 1.2-.5 1.2-1.1l-1.9-.9-.9.9a5.2 5.2 0 0 1-2.1-2.1l.9-.9-.9-1.9c-.6 0-1.7.2-1.7 1.1z"/></svg></span>
+        <span><span class="contact__actionLabel">واتساب</span><span class="contact__actionValue">الرقم لسه مش متوصل</span></span>
+        <svg class="icon contact__actionArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+      </button>
+        
+        <a class="contact__action" href="https://www.facebook.com/winwinagency98" target="_blank" rel="noopener">
+          <span class="contact__actionIcon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 8.5h2.2V5.4h-2.6c-2.2 0-3.6 1.4-3.6 3.7v1.6H8.2v3.1h2.3V21h3.3v-7.2h2.3l.4-3.1h-2.7V9.4c0-.6.3-.9.7-.9z"/></svg></span>
+          <span><span class="contact__actionLabel">Facebook</span><span class="contact__actionValue">winwinagency98</span></span>
+          <svg class="icon contact__actionArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+        </a>
+        <div class="contact__meta">
+          <p><span>الاستوديو</span>مصر</p>
+          <p><span>مواعيد الشغل</span>الأحد - الخميس</p>
+        </div>
+        <div class="socials">
+        <a class="social" href="https://www.facebook.com/winwinagency98" target="_blank" rel="noopener" aria-label="facebook"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 8.5h2.2V5.4h-2.6c-2.2 0-3.6 1.4-3.6 3.7v1.6H8.2v3.1h2.3V21h3.3v-7.2h2.3l.4-3.1h-2.7V9.4c0-.6.3-.9.7-.9z"/></svg></a>
+        </div>
+        <p class="contact__pending">الإيميل والتليفون والواتساب لسه مش متضافين.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="brand " href="#top-ar" aria-label="Win Win Agency - home">
+  <img class="mark brand__mark" src="./assets/img/logo-mark.png" alt="" width="48" height="48" decoding="async">
+  <span class="brand__text">
+    <span class="brand__name">win win <em>Agency</em></span>
+    <span class="brand__tag">Together We Make It</span>
+  </span>
+</a>
+      <p class="footer__desc">وكالة تسويق رقمي إبداعية في مصر، بتشتغل على هوية البراند ومحتواه وحملاته بشكل يدفع البيزنس لقدام.</p>
+      <div class="socials">
+        <a class="social social--footer" href="https://www.facebook.com/winwinagency98" target="_blank" rel="noopener" aria-label="facebook"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 8.5h2.2V5.4h-2.6c-2.2 0-3.6 1.4-3.6 3.7v1.6H8.2v3.1h2.3V21h3.3v-7.2h2.3l.4-3.1h-2.7V9.4c0-.6.3-.9.7-.9z"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer__col" aria-label="Footer">
+      <h2 class="footer__head">Explore</h2>
+      <ul>
+          <li><a href="#about-ar">مين إحنا</a></li>
+          <li><a href="#services-ar">خدماتنا</a></li>
+          <li><a href="#work-ar">شغلنا</a></li>
+          <li><a href="#why-ar">ليه إحنا</a></li>
+          <li><a href="#process-ar">طريقة شغلنا</a></li>
+          <li><a href="#contact-ar">كلّمنا</a></li>
+      </ul>
+    </nav>
+    <div class="footer__col">
+      <h2 class="footer__head">Services</h2>
+      <ul>
+          <li><a href="#services-ar">إدارة السوشيال ميديا</a></li>
+          <li><a href="#services-ar">استراتيجية التسويق الرقمي</a></li>
+          <li><a href="#services-ar">حملات إعلانية مدفوعة</a></li>
+          <li><a href="#services-ar">البراند والهوية البصرية</a></li>
+          <li><a href="#services-ar">تصميم جرافيك ومحتوى إبداعي</a></li>
+          <li><a href="#services-ar">صناعة المحتوى</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__head">Contact</h2>
+      <ul>
+          <li>Egypt</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bar">
+    <p>&copy; 2026 Win Win Agency. كل الحقوق محفوظة.</p>
+    <p class="footer__tag">Together We Make It</p>
+    <a class="footer__top" href="#top-ar">Back to top <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
+  </div>
+</footer>
+</div>
 <script src="./assets/vendor/gsap.min.js" defer></script>
 <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="./assets/js/main.js" defer></script>

@@ -1,7 +1,7 @@
 import { site } from '../content.js';
 
-export function process() {
-  const steps = site.process.steps
+export function process(t, L) {
+  const steps = t.process.steps
     .map(
       (s, i) => `<article class="step" data-step>
         <div class="step__head">
@@ -14,13 +14,13 @@ export function process() {
     )
     .join('\n        ');
 
-  return `<section class="section process" id="process">
+  return `<section class="section process" id="process-${L.lang}">
   <div class="process__pin" data-process-pin>
     <div class="container process__inner">
       <header class="process__head">
-        <p class="section-label" data-reveal>${site.process.label}</p>
-        <h2 class="section-title" data-reveal>${site.process.title[0]}<br>${site.process.title[1]}</h2>
-        <p class="process__hint" data-reveal>Scroll to follow the four steps ${'&rarr;'}</p>
+        <p class="section-label" data-reveal>${t.process.label}</p>
+        <h2 class="section-title" data-reveal>${t.process.title[0]}<br>${t.process.title[1]}</h2>
+        <p class="process__hint" data-reveal>${t.process.hint}</p>
       </header>
       <div class="process__track" data-process-track>
         ${steps}

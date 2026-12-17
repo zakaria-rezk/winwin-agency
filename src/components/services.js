@@ -1,8 +1,8 @@
 import { site } from '../content.js';
 import { icon } from './icons.js';
 
-export function services() {
-  const cards = site.services.items
+export function services(t, L) {
+  const cards = t.services.items
     .map((s, i) => {
       const id = `service-detail-${s.id}`;
       return `<article class="service" data-reveal>
@@ -13,7 +13,7 @@ export function services() {
         <h3 class="service__title">${s.title}</h3>
         <p class="service__text">${s.text}</p>
         <button class="service__more" type="button" aria-expanded="false" aria-controls="${id}" data-accordion>
-          <span class="service__moreLabel">Learn more</span>
+          <span class="service__moreLabel">${t.ui.learnMore}</span>
           ${icon('arrow', 'service__moreIcon')}
         </button>
         <div class="service__detail" id="${id}" hidden>
@@ -25,13 +25,13 @@ export function services() {
     })
     .join('\n      ');
 
-  return `<section class="section services" id="services">
+  return `<section class="section services" id="services-${L.lang}">
   <div class="container">
     <header class="section-head">
-      <p class="section-label" data-reveal>${site.services.label}</p>
+      <p class="section-label" data-reveal>${t.services.label}</p>
       <div class="section-head__row">
-        <h2 class="section-title" data-reveal>${site.services.title[0]}<br>${site.services.title[1]}</h2>
-        <p class="section-intro" data-reveal>${site.services.intro}</p>
+        <h2 class="section-title" data-reveal>${t.services.title[0]}<br>${t.services.title[1]}</h2>
+        <p class="section-intro" data-reveal>${t.services.intro}</p>
       </div>
     </header>
     <div class="services__grid">
