@@ -48,7 +48,7 @@ export function brand({ tagline = false, href = '#top', size = 40, className = '
   ${mark(size, 'brand__mark')}
   <span class="brand__text">
     <span class="brand__name">win win <em>Agency</em></span>
-    ${tagline ? '<span class="brand__tag">Together We Make It</span>' : ''}
+    ${tagline ? `<span class="brand__tag">${tagline}</span>` : ''}
   </span>
 </a>`;
 }

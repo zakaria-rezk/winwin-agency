@@ -204,6 +204,7 @@ export const siteAr = {
     services: 'الخدمات',
     contact: 'تواصل',
     backToTop: 'لأعلى',
+  country: 'مصر',
   },
 
   ui: {
